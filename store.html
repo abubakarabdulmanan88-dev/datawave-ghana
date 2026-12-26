@@ -7,39 +7,39 @@
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
     background: #f4f6fa;
-    color: #17233b;
+    color: #172033;
 }
 
 header {
-    background: #07152e;
+    background: #101b35;
     color: white;
-    padding: 22px 7%;
+    padding: 20px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
-    font-size: 21px;
+    font-size: 22px;
     font-weight: bold;
-    color: #e5bd62;
+    color: #e7bd65;
 }
 
 header span {
     font-size: 13px;
-    color: #dce3ef;
+    color: #d7dbea;
 }
 
 .hero {
-    background: linear-gradient(120deg, #07152e, #173d70);
+    background: linear-gradient(135deg, #101b35, #243c69);
     color: white;
     text-align: center;
     padding: 55px 20px;
@@ -51,85 +51,193 @@ header span {
 }
 
 .hero p {
-    color: #d5deeb;
+    color: #d9dfed;
 }
 
 .container {
     max-width: 650px;
-    margin: 35px auto;
-    padding: 0 18px;
+    margin: -25px auto 40px;
+    padding: 0 15px;
 }
 
 .card {
     background: white;
     padding: 25px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 22px rgba(0,0,0,0.05);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.07);
 }
 
-h2 {
+.section-title {
     font-size: 19px;
     margin-bottom: 18px;
+}
+
+.networks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.network {
+    border: 2px solid #e7eaf0;
+    border-radius: 12px;
+    padding: 18px 5px;
+    text-align: center;
+    cursor: pointer;
+    background: white;
+    transition: .2s;
+}
+
+.network:hover {
+    transform: translateY(-3px);
+}
+
+.network.selected {
+    border-color: #d7aa4b;
+    background: #fffaf0;
+}
+
+.network-logo {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.mtn {
+    background: #ffcc00;
+    color: #111;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.telecel {
+    background: #e32636;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.airteltigo {
+    background: #fff;
+    padding: 7px 2px;
+    display: inline-block;
+    font-size: 15px;
+    letter-spacing: -1px;
+}
+
+.airtel {
+    color: #ed1c24;
+    font-weight: bold;
+}
+
+.tigo {
+    color: #153c91;
+    font-weight: bold;
+}
+
+.network small {
+    display: block;
+    margin-top: 10px;
+    color: #687386;
 }
 
 label {
     display: block;
     font-weight: bold;
-    margin: 17px 0 9px;
+    margin: 18px 0 8px;
     font-size: 14px;
 }
 
-select, input {
+input, select {
     width: 100%;
     padding: 14px;
     border: 1px solid #dce1e9;
-    border-radius: 8px;
+    border-radius: 9px;
+    outline: none;
     font-size: 15px;
     background: white;
 }
 
+input:focus, select:focus {
+    border-color: #d7aa4b;
+}
+
+.summary {
+    background: #f5f7fb;
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 22px;
+}
+
+.summary h3 {
+    margin-bottom: 12px;
+}
+
+.summary p {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.total {
+    border-top: 1px solid #dce1e9;
+    padding-top: 12px;
+    font-weight: bold;
+    font-size: 17px !important;
+}
+
 button {
     width: 100%;
-    padding: 15px;
-    background: #d5ad51;
-    color: #07152e;
+    padding: 16px;
+    margin-top: 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
+    background: #d7aa4b;
+    color: #101b35;
     font-size: 16px;
     font-weight: bold;
-    margin-top: 20px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #c49a3e;
+    background: #c99a36;
 }
 
-.summary {
-    background: #f4f6fa;
-    padding: 16px;
-    border-radius: 9px;
-    line-height: 2;
+.notice {
+    margin-top: 15px;
+    text-align: center;
+    color: #788295;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 footer {
+    background: #101b35;
+    color: #d7dbea;
     text-align: center;
-    padding: 25px;
-    background: #07152e;
-    color: #dce3ef;
+    padding: 25px 15px;
     font-size: 13px;
 }
 
-#message {
-    margin-top: 15px;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-@media(max-width: 500px) {
+@media(max-width: 450px) {
     .hero h1 {
         font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .network {
+        padding: 14px 3px;
+    }
+
+    .network-logo {
+        font-size: 16px;
     }
 }
 </style>
@@ -144,95 +252,153 @@ footer {
 
 <section class="hero">
     <h1>Buy Data Bundles Easily</h1>
-    <p>Choose your network, select a bundle and enter your number.</p>
+    <p>Fast, simple and convenient data shopping.</p>
 </section>
 
-<main class="container">
+<div class="container">
+<div class="card">
 
-    <section class="card">
-        <h2>Purchase Data</h2>
+    <h2 class="section-title">Choose Your Network</h2>
 
-        <label for="network">Select Network</label>
-        <select id="network">
-            <option value="">Choose network</option>
-            <option value="MTN">MTN</option>
-            <option value="Telecel">Telecel</option>
-            <option value="AT">AirtelTigo (AT)</option>
-        </select>
+    <div class="networks">
 
-        <label for="bundle">Select Data Bundle</label>
-        <select id="bundle">
-            <option value="">Choose a bundle</option>
-            <option value="1GB">1GB</option>
-            <option value="2GB">2GB</option>
-            <option value="3GB">3GB</option>
-            <option value="4GB">4GB</option>
-            <option value="5GB">5GB</option>
-            <option value="10GB">10GB</option>
-            <option value="15GB">15GB</option>
-            <option value="20GB">20GB</option>
-            <option value="50GB">50GB</option>
-        </select>
-
-        <label for="phone">Recipient Phone Number</label>
-        <input type="tel" id="phone" placeholder="Enter phone number">
-
-        <label>Order Summary</label>
-        <div class="summary">
-            <div>Network: <strong id="showNetwork">Not selected</strong></div>
-            <div>Bundle: <strong id="showBundle">Not selected</strong></div>
-            <div>Phone: <strong id="showPhone">Not entered</strong></div>
+        <div class="network" onclick="chooseNetwork('MTN', this)">
+            <div class="network-logo">
+                <span class="mtn">MTN</span>
+            </div>
+            <small>MTN Ghana</small>
         </div>
 
-        <button onclick="placeOrder()">Continue</button>
+        <div class="network" onclick="chooseNetwork('Telecel', this)">
+            <div class="network-logo">
+                <span class="telecel">Telecel</span>
+            </div>
+            <small>Telecel Ghana</small>
+        </div>
 
-        <p id="message"></p>
-    </section>
+        <div class="network" onclick="chooseNetwork('AirtelTigo', this)">
+            <div class="network-logo airteltigo">
+                <span class="airtel">airtel</span><span class="tigo">tigo</span>
+            </div>
+            <small>AirtelTigo</small>
+        </div>
 
-</main>
+    </div>
+
+    <label for="bundle">Select Data Bundle</label>
+    <select id="bundle" onchange="updateSummary()">
+        <option value="">Choose a bundle</option>
+        <option>1GB</option>
+        <option>2GB</option>
+        <option>3GB</option>
+        <option>4GB</option>
+        <option>5GB</option>
+        <option>6GB</option>
+        <option>8GB</option>
+        <option>10GB</option>
+        <option>12GB</option>
+        <option>15GB</option>
+        <option>20GB</option>
+        <option>25GB</option>
+        <option>30GB</option>
+        <option>40GB</option>
+        <option>50GB</option>
+        <option>100GB</option>
+    </select>
+
+    <label for="phone">Recipient Phone Number</label>
+    <input
+        type="tel"
+        id="phone"
+        placeholder="Enter 10-digit phone number"
+        maxlength="10"
+        inputmode="numeric"
+    >
+
+    <div class="summary">
+        <h3>Order Summary</h3>
+
+        <p>
+            <span>Network</span>
+            <strong id="summaryNetwork">Not selected</strong>
+        </p>
+
+        <p>
+            <span>Bundle</span>
+            <strong id="summaryBundle">Not selected</strong>
+        </p>
+
+        <p>
+            <span>Phone Number</span>
+            <strong id="summaryPhone">Not entered</strong>
+        </p>
+
+        <p class="total">
+            <span>Total</span>
+            <strong id="summaryPrice">GH₵ 0.00</strong>
+        </p>
+    </div>
+
+    <button onclick="continueOrder()">Continue</button>
+
+    <p class="notice">
+        Secure and convenient data shopping.<br>
+        Online payment and automatic data delivery are not connected yet.
+    </p>
+
+</div>
+</div>
 
 <footer>
-    © 2026 DATAWAVE GHANA. All rights reserved.
+    <p>© 2026 DATAWAVE GHANA</p>
+    <p>Accessing internet at your own comfort zone.</p>
 </footer>
 
 <script>
-const network = document.getElementById("network");
-const bundle = document.getElementById("bundle");
-const phone = document.getElementById("phone");
+let selectedNetwork = "";
 
-network.onchange = () => {
-    document.getElementById("showNetwork").textContent =
-        network.value || "Not selected";
-};
+function chooseNetwork(network, element) {
+    selectedNetwork = network;
 
-bundle.onchange = () => {
-    document.getElementById("showBundle").textContent =
-        bundle.value || "Not selected";
-};
+    document.querySelectorAll(".network").forEach(card => {
+        card.classList.remove("selected");
+    });
 
-phone.oninput = () => {
-    document.getElementById("showPhone").textContent =
-        phone.value || "Not entered";
-};
+    element.classList.add("selected");
+    updateSummary();
+}
 
-function placeOrder() {
-    const message = document.getElementById("message");
+function updateSummary() {
+    const bundle = document.getElementById("bundle").value;
+    const phone = document.getElementById("phone").value;
 
-    if (!network.value || !bundle.value || !phone.value.trim()) {
-        message.textContent = "Please complete all the fields.";
-        message.style.color = "red";
+    document.getElementById("summaryNetwork").textContent =
+        selectedNetwork || "Not selected";
+
+    document.getElementById("summaryBundle").textContent =
+        bundle || "Not selected";
+
+    document.getElementById("summaryPhone").textContent =
+        phone || "Not entered";
+}
+
+document.getElementById("phone").addEventListener("input", updateSummary);
+
+function continueOrder() {
+    const bundle = document.getElementById("bundle").value;
+    const phone = document.getElementById("phone").value;
+
+    if (!selectedNetwork || !bundle || !phone) {
+        alert("Please complete all required fields.");
         return;
     }
 
-    if (!/^\d{10}$/.test(phone.value.trim())) {
-        message.textContent = "Please enter a valid 10-digit Ghana phone number.";
-        message.style.color = "red";
+    if (!/^\d{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
         return;
     }
 
-    message.textContent =
-        "Your selection is ready. Online payment and data delivery are not connected yet.";
-    message.style.color = "#176b40";
+    alert("Your selection is ready. Payment and data delivery will be connected in the next development stage.");
 }
 </script>
 
