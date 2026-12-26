@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATAWAVE GHANA | Buy Data</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #17233b;
+}
+
+header {
+    background: #07152e;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #e5bd62;
+}
+
+header span {
+    font-size: 13px;
+    color: #dce3ef;
+}
+
+.hero {
+    background: linear-gradient(120deg, #07152e, #173d70);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #d5deeb;
+}
+
+.container {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.05);
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 9px;
+    font-size: 14px;
+}
+
+select, input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce1e9;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #d5ad51;
+    color: #07152e;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c49a3e;
+}
+
+.summary {
+    background: #f4f6fa;
+    padding: 16px;
+    border-radius: 9px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #07152e;
+    color: #dce3ef;
+    font-size: 13px;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media(max-width: 500px) {
+    .hero h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DATAWAVE GHANA</div>
+    <span>Reliable Data Shopping</span>
+</header>
+
+<section class="hero">
+    <h1>Buy Data Bundles Easily</h1>
+    <p>Choose your network, select a bundle and enter your number.</p>
+</section>
+
+<main class="container">
+
+    <section class="card">
+        <h2>Purchase Data</h2>
+
+        <label for="network">Select Network</label>
+        <select id="network">
+            <option value="">Choose network</option>
+            <option value="MTN">MTN</option>
+            <option value="Telecel">Telecel</option>
+            <option value="AT">AirtelTigo (AT)</option>
+        </select>
+
+        <label for="bundle">Select Data Bundle</label>
+        <select id="bundle">
+            <option value="">Choose a bundle</option>
+            <option value="1GB">1GB</option>
+            <option value="2GB">2GB</option>
+            <option value="3GB">3GB</option>
+            <option value="4GB">4GB</option>
+            <option value="5GB">5GB</option>
+            <option value="10GB">10GB</option>
+            <option value="15GB">15GB</option>
+            <option value="20GB">20GB</option>
+            <option value="50GB">50GB</option>
+        </select>
+
+        <label for="phone">Recipient Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number">
+
+        <label>Order Summary</label>
+        <div class="summary">
+            <div>Network: <strong id="showNetwork">Not selected</strong></div>
+            <div>Bundle: <strong id="showBundle">Not selected</strong></div>
+            <div>Phone: <strong id="showPhone">Not entered</strong></div>
+        </div>
+
+        <button onclick="placeOrder()">Continue</button>
+
+        <p id="message"></p>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 DATAWAVE GHANA. All rights reserved.
+</footer>
+
+<script>
+const network = document.getElementById("network");
+const bundle = document.getElementById("bundle");
+const phone = document.getElementById("phone");
+
+network.onchange = () => {
+    document.getElementById("showNetwork").textContent =
+        network.value || "Not selected";
+};
+
+bundle.onchange = () => {
+    document.getElementById("showBundle").textContent =
+        bundle.value || "Not selected";
+};
+
+phone.oninput = () => {
+    document.getElementById("showPhone").textContent =
+        phone.value || "Not entered";
+};
+
+function placeOrder() {
+    const message = document.getElementById("message");
+
+    if (!network.value || !bundle.value || !phone.value.trim()) {
+        message.textContent = "Please complete all the fields.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (!/^\d{10}$/.test(phone.value.trim())) {
+        message.textContent = "Please enter a valid 10-digit Ghana phone number.";
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent =
+        "Your selection is ready. Online payment and data delivery are not connected yet.";
+    message.style.color = "#176b40";
+}
+</script>
+
+</body>
+</html>
